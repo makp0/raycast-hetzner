@@ -5,6 +5,10 @@
   "description": "Provides different actions via the Hetzner API",
   "icon": "hetzner-icon.png",
   "author": "alex-w0",
+  "owner": "maple",
+  "contributors": [
+    "maple"
+  ],
   "categories": [
     "Applications",
     "Productivity",
@@ -34,6 +38,7 @@
   ],
   "dependencies": {
     "@raycast/api": "^1.62.0",
+    "@raycast/utils": "^1.19.1",
     "axios": "^1.8.4"
   },
   "devDependencies": {

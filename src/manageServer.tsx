@@ -12,6 +12,7 @@ import { getConfig } from "./config";
 import { Project } from "./models/project";
 import { createNewServer, getAllProjects } from "./actions/project-action";
 import { navigateToManageProject } from "./actions/navigate-action";
+import { attachVSCodeRemote } from "./actions/attach-vscode";
 
 export default function Command() {
   const [isLoading, setIsLoading] = useState(true);
@@ -223,6 +224,13 @@ export default function Command() {
                       shortcut={Keyboard.Shortcut.Common.Open}
                       url={`${consoleURL}/projects/${selectedProject?.projectId}/servers/${server.id}/overview`}
                     />
+                    {server.public_net.ipv4 && (
+                      <Action
+                        title="Attach VS Code"
+                        icon={{ source: "vscode.svg" }}
+                        onAction={() => attachVSCodeRemote(server.public_net.ipv4.ip)}
+                      />
+                    )}
                     {selectedProject.permission === "readWrite" && (
                       <>
                         <Action
